@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+
+# Rust
+/target/
+**/*.rs.bk
+**/*.pdb
+
+# Config / secrets
+**/account.conf
+
+# OS
+.DS_Store

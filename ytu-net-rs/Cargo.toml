@@ -1,0 +1,26 @@
+cargo-features = ["panic-immediate-abort"]
+
+[package]
+name = "ytu-net-rs"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+ureq = "2.9.0"
+# JSON 解析
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+# 加密算法
+md5 = "0.7.0"
+sha-1 = "0.10.1"
+# 命令行解析
+clap = { version = "4.4", features = ["derive"] }
+# 正则提取 JSONP
+regex = "1.10"
+
+[profile.release]
+opt-level = "z"      # 优化大小
+lto = true           # 链接时优化
+codegen-units = 1    # 牺牲编译速度换取体积和性能
+panic = "immediate-abort"      # 发生 panic 时直接退出，减小标准库体积
+strip = true         # 自动从二进制文件中剥离符号表
